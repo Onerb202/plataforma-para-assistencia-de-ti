@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Techblog</title>
+</head>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Techblog - Atendimentos Técnicos</title>
+  <link rel="stylesheet" href="C:\Users\Breno\Desktop\Site Techblog\css\style.css">
+</head>
+
+<body>
+  <!-- Cabeçalho -->
+  <header>
+    <img src="C:\Users\Breno\Desktop\Site Techblog\logo.jpeg" alt="Techblog" class="logo">
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#/contato">Contato</a></li>
+        <li><a href="#/sobre">Sobre</a></li>
+        <li><a href="#/login">Login</a></li>
+        <li><a href="#/register">Cadastrar-se</a></li>
+        
+      </ul>
+    </nav>
+  </header>
+
+  <h2>Login</h2>
+  <form onsubmit="login(event)">
+    <input type="email" id="emailLogin" placeholder="E-mail" required><br><br>
+    <input type="password" id="senhaLogin" placeholder="Senha" required><br><br>
+    <button type="submit">Entrar</button>
+  </form>
+  <p>Não tem conta? <a href="register.html">Cadastre-se</a></p>
+
+  <script>
+    function login(e) {
+      e.preventDefault();
+      const email = document.getElementById("emailLogin").value;
+      const senha = document.getElementById("senhaLogin").value;
+
+      // Simples: valida se existe usuário no localStorage
+      const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+      const user = usuarios.find(u => u.email === email && u.senha === senha);
+
+      if (user) {
+        sessionStorage.setItem("usuarioLogado", email);
+        window.location.href = "cadastro-os.html";
+      } else {
+        alert("Login inválido!");
+      }
+    }
+  </script>
+</body>
+</html>

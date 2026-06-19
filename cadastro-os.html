@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Techblog - Atendimentos Técnicos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body onload="verificarLogin()">
+  <!-- Cabeçalho -->
+  <header>
+    <img src="logo.jpeg" alt="Techblog" class="logo">
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#/contato">Contato</a></li>
+        <li><a href="#/sobre">Sobre</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html">Cadastrar-se</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <p align="center">Bem-vindo, <span id="usuario"></span>!</p>
+  <button id="logout" style="display:block; margin: 20px auto;">Sair</button>
+
+  <!-- Formulário de OS -->
+  <form id="osForm" style="text-align:center; margin-top:30px;">
+    <input type="text" id="cliente" placeholder="Cliente" required><br><br>
+    <input type="email" id="email" placeholder="E-mail" required><br><br>
+    <input type="text" id="equipamento" placeholder="Equipamento" required><br><br>
+    <input type="text" id="descricao" placeholder="Descrição" required><br><br>
+    <input type="text" id="problem" placeholder="Problema" required><br><br>
+    <button type="submit">Cadastrar OS</button>
+  </form>
+
+  <!-- Tabela de OS -->
+  <table border="1" style="margin:30px auto; width:80%; text-align:center;">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Cliente</th>
+        <th>Equipamento</th>
+        <th>Descrição</th>
+        <th>Status</th>
+        <th>Data</th>
+      </tr>
+    </thead>
+    <tbody id="osList"></tbody>
+  </table>
+
+  <!-- Script principal -->
+  <script src="script.js"></script>
+
+  <script>
+    // Mostra usuário logado
+    document.getElementById("usuario").innerText = sessionStorage.getItem("usuarioLogado");
+  </script>
+
+  <footer>
+    <div class="footer-links" style="text-align:center; margin-top:50px;">
+      <a href="#/termos-de-uso">Termos de Uso</a>
+      <a href="#/politica-de-privacidade">Política de Privacidade</a>
+      <a href="https://chat.whatsapp.com/GmdsM4Jlp8qCYhE46q6gWb?s=sw&p=a&mlu=3">Nosso grupo de Suporte</a>
+      <a href="#">Indique nosso site</a>
+    </div>
+  </footer>
+</body>
+</html>

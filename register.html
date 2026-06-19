@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Techblog - Atendimentos Técnicos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Cabeçalho -->
+  <header>
+    <img src= "https://v68rr6rb-5500.brs.devtunnels.ms/logo.jpeg" alt="Techblog" class="logo">
+    <nav>
+      <ul class="nav-links">
+        <li><a href="https://v68rr6rb-5500.brs.devtunnels.ms/index.html">Home</a></li>
+        <li><a href="https://api.whatsapp.com/send/?phone=5588988064228">Contato</a></li>
+        <li><a href="https://v68rr6rb-5500.brs.devtunnels.ms/sobre.html">Sobre</a></li>
+        <li><a href="https://v68rr6rb-5500.brs.devtunnels.ms/login.html">Login</a></li>
+        <li><a href="https://v68rr6rb-5500.brs.devtunnels.ms/register.html">Cadastrar-se</a></li>
+      </ul>
+    </nav>
+  </header>
+<br>
+  <h2 align="center">Cadastro</h2>
+  <br>
+  <h4 align="center">Faça o seu cadastro e acompanhe o status do seu chamado em tempo real</h4>
+  <br>
+  <br>
+  <form onsubmit="register(event)">
+    <input type="name" id="nameRegister" placeholder="Seu nome completo" required>
+    <input type="address" id="addressRegister" placeholder="Endereço" required>
+    <input type="email" id="emailRegister" placeholder="E-mail" required>
+    <input type="password" id="passwordRegister" placeholder="Senha" required>
+    <input type="password" id="passwordConfirm" placeholder="Confirme sua senha" required>
+    <br><br>
+    <button type="submit">Cadastrar</button>
+  </form>
+  <br>
+  <p align="center">Já tem conta? <a href="login.html">Entrar</a></p>
+
+  <script>
+    function register(e) {
+      e.preventDefault();
+      const email = document.getElementById("emailRegister").value;
+      const senha = document.getElementById("senhaRegister").value;
+
+      const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+      usuarios.push({ email, senha });
+      localStorage.setItem("usuarios", JSON.stringify(usuarios));
+
+      alert("Usuário cadastrado com sucesso!");
+      window.location.href = "login.html";
+    }
+  </script>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+  <footer>
+    <div class="footer-links">
+      <a href="#/termos-de-uso">Termos de Uso</a>
+      <a href="#/politica-de-privacidade">Política de Privacidade</a>
+      <a href="https://chat.whatsapp.com/GmdsM4Jlp8qCYhE46q6gWb?s=sw&p=a&mlu=3">Nosso grupo de Suporte</a>
+      <a href="#">Indique nosso site</a>
+    </div>
+  </footer>
+</html>
+
